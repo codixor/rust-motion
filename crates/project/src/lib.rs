@@ -2141,4 +2141,18 @@ mod tests {
         assert_eq!(retry_job.cpu_fallback_frames, None);
         assert_eq!(retry_job.gpu_fallback_reason, None);
     }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    #[test]
+    fn https_client_builds_with_default_rustls_provider() {
+        let client = reqwest::blocking::Client::builder()
+            .https_only(true)
+            .no_proxy()
+            .build();
+        assert!(
+            client.is_ok(),
+            "HTTPS client must initialize with rustls + aws-lc-rs without manual provider setup: {:?}",
+            client.err()
+        );
+    }
 }

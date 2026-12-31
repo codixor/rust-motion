@@ -112,7 +112,7 @@ static_assertions = "1"
 # Web server & HTTP
 axum              = { version = "0.7", features = ["ws"] }
 tower-http        = { version = "0.5", features = ["fs", "trace", "cors"] }
-reqwest           = { version = "0.12", features = ["json", "blocking"] }
+reqwest           = { version = "0.13", default-features = false, features = ["json", "blocking", "rustls"] }
 
 # Internal crates
 rust-motion-animation   = { version = "1.0.0", path = "crates/animation" }
