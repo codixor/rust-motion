@@ -519,4 +519,14 @@ mod tests {
             assert_eq!(cwd.as_ref().unwrap(), &temp_dir);
         }
     }
+
+    #[test]
+    fn https_async_client_builds_with_default_rustls_provider() {
+        let client = reqwest::Client::builder().https_only(true).build();
+        assert!(
+            client.is_ok(),
+            "async HTTPS client must initialize with rustls + aws-lc-rs without manual provider setup: {:?}",
+            client.err()
+        );
+    }
 }
